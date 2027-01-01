@@ -20,6 +20,17 @@ export const motionItems = [
     length: "1:01",
   },
   {
+    slug: "exzazon-v01",
+    group: "motion",
+    title: { en: "Exzazon — first cut", bn: "এক্সজাজন — প্রথম ভার্সন" },
+    note: {
+      en: "The first, shorter version: logo, colour palette, social card and website. Built in Remotion.",
+      bn: "প্রথম, ছোট ভার্সন: লোগো, রঙের প্যালেট, সোশ্যাল কার্ড আর ওয়েবসাইট। Remotion-এ বানানো।",
+    },
+    format: "9:16",
+    length: "0:26",
+  },
+  {
     slug: "gtation",
     group: "motion",
     title: { en: "Gtation — promo", bn: "জিটেশন — প্রোমো" },
@@ -29,6 +40,17 @@ export const motionItems = [
     },
     format: "9:16",
     length: "0:42",
+  },
+  {
+    slug: "gtation-opening",
+    group: "motion",
+    title: { en: "Gtation — opening", bn: "জিটেশন — ওপেনিং" },
+    note: {
+      en: "A 10-second opening for Gtation. Built in Remotion.",
+      bn: "জিটেশনের জন্য ১০ সেকেন্ডের ওপেনিং। Remotion-এ বানানো।",
+    },
+    format: "9:16",
+    length: "0:10",
   },
   {
     slug: "mayer-calendar",
@@ -84,17 +106,6 @@ export const motionItems = [
     },
     format: "9:16",
     length: "2:32",
-  },
-  {
-    slug: "ma-protidin",
-    group: "story",
-    title: { en: "The Same Question Every Day", bn: "মা প্রতিদিন একই প্রশ্ন করেন" },
-    note: {
-      en: "A busy son in Dhaka is tired of his mother asking “have you eaten?” every single day.",
-      bn: "ঢাকার ব্যস্ত ছেলেটা মায়ের রোজকার “বাবা, খেয়েছিস?” প্রশ্নে বিরক্ত।",
-    },
-    format: "16:9",
-    length: "1:55",
   },
   {
     slug: "babar-kouta",

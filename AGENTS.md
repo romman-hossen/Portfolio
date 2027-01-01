@@ -55,7 +55,7 @@ The approved plan lives in `docs/plan.md`. Design tokens are documented in `docs
   - Email: `mdromman417@gmail.com`
   - LinkedIn: `linkedin.com/in/romman-hossen` · GitHub: `github.com/romman-hossen`
   - Skills (ONLY these): HTML, CSS, Tailwind CSS, JavaScript, React.js, Next.js, Node.js, Express.js, MongoDB, Mongoose, Git, GitHub, REST APIs
-- **Privacy & Integrity:** Never display a phone number (UI, metadata, schema, comments). Never invent facts, awards, employers, metrics, testimonials, ratings, client logos or "trusted by" claims.
+- **Privacy & Integrity:** Never display a phone number (UI, metadata, schema, comments). Only exception, the owner's decision (Jan 2027): the footer's WhatsApp link (`person.whatsapp` in `content/site.js`). Keep it out of JSON-LD and metadata. Never invent facts, awards, employers, metrics, testimonials, ratings, client logos or "trusted by" claims.
 
 ---
 

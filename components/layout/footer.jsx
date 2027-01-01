@@ -3,6 +3,7 @@ import { t, localDigits, localePath } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { ShortcutsButton } from "@/components/shared/shortcuts-button";
 import { HeroGlow } from "@/components/hero/hero-glow";
+import { siWhatsapp } from "simple-icons";
 
 /**
  * Small, quiet, a little dry. The hero's light returns faintly from the bottom
@@ -23,9 +24,17 @@ export function Footer({ lang }) {
               {person.email}
             </a>
           </p>
-          <Button href={`${localePath(lang, "/")}#contact`} className="shrink-0">
-            {t(footer.contact, lang)} <span aria-hidden="true">→</span>
-          </Button>
+          <div className="flex shrink-0 flex-wrap items-center gap-3">
+            <Button href={person.whatsapp} external variant="ghost" aria-label={t(footer.whatsappLabel, lang)}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 fill-current text-accent">
+                <path d={siWhatsapp.path} />
+              </svg>
+              {t(footer.whatsapp, lang)}
+            </Button>
+            <Button href={`${localePath(lang, "/")}#contact`}>
+              {t(footer.contact, lang)} <span aria-hidden="true">→</span>
+            </Button>
+          </div>
         </div>
 
         <div className="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-12">

@@ -7,7 +7,9 @@ export const person = {
   // From the CV. Used everywhere: hero (typed), footer, metadata, JSON-LD.
   role: { en: "Computer Science Student & Web Developer", bn: "কম্পিউটার সায়েন্সের শিক্ষার্থী ও ওয়েব ডেভেলপার" },
   email: "mdromman417@gmail.com",
-  cv: "/cv.pdf", // DUMMY: replace with real content (public/cv.pdf is a placeholder file)
+  cv: "/cv.pdf",
+  // The only place the phone number is used: the footer's WhatsApp link (owner's decision, Jan 2027).
+  whatsapp: "https://wa.me/8801760320585",
   links: [
     { id: "linkedin", label: "LinkedIn", handle: "in/romman-hossen", href: "https://www.linkedin.com/in/romman-hossen" },
     { id: "github", label: "GitHub", handle: "romman-hossen", href: "https://github.com/romman-hossen" },
@@ -76,9 +78,9 @@ export const hero = {
 };
 
 export const footer = {
-  year: "2026",
-  // DUMMY: replace with real content (update when you redeploy)
-  updated: { en: "Last updated Dec 2026", bn: "সর্বশেষ হালনাগাদ ডিসেম্বর ২০২৬" },
+  year: "2027",
+  // Update when you redeploy.
+  updated: { en: "Last updated Jan 2027", bn: "সর্বশেষ হালনাগাদ জানুয়ারি ২০২৭" },
   colophon: {
     en: "Set in Schibsted Grotesk, Newsreader & IBM Plex Mono. No cookies, no trackers.",
     bn: "Schibsted Grotesk, Newsreader ও IBM Plex Mono ফন্টে সাজানো। কোনো কুকি নেই, কোনো ট্র্যাকার নেই।",
@@ -87,6 +89,8 @@ export const footer = {
   shortcuts: { en: "for shortcuts", bn: "চাপলে শর্টকাট" },
   top: { en: "Back to top", bn: "উপরে ফিরুন" },
   contact: { en: "Contact me", bn: "যোগাযোগ করুন" },
+  whatsapp: { en: "WhatsApp", bn: "হোয়াটসঅ্যাপ" },
+  whatsappLabel: { en: "Message me on WhatsApp (opens in a new tab)", bn: "হোয়াটসঅ্যাপে মেসেজ দিন (নতুন ট্যাবে খুলবে)" },
   signoff: {
     en: "You scrolled all the way down. The email, in case you need it:",
     bn: "একদম নিচ পর্যন্ত চলে এসেছেন। দরকার হলে ইমেইলটা এই যে:",
