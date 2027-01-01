@@ -1,0 +1,110 @@
+/*
+ * The signature light source. Pure CSS gradients on one composited layer:
+ * the gradient is painted once, then only `transform`/`opacity` change.
+ */
+
+@layer components {
+  .glow {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  /* Pointer offset comes in through --gx / --gy (set by hero-glow.jsx, desktop only). */
+  .glow-field {
+    position: absolute;
+    left: -25%;
+    right: -25%;
+    bottom: -14%;
+    height: 100%;
+    transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0);
+    will-change: transform;
+  }
+
+  .glow-field::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform-origin: 58% 100%;
+    background:
+      radial-gradient(22% 30% at 58% 100%, color-mix(in oklab, var(--color-accent) 62%, transparent), transparent 70%),
+      radial-gradient(40% 58% at 58% 100%, color-mix(in oklab, var(--color-accent-deep) 92%, transparent), transparent 72%),
+      radial-gradient(78% 86% at 54% 100%, color-mix(in oklab, var(--color-accent) 9%, transparent), transparent 74%);
+    animation: glow-breathe 9s var(--ease-glide) infinite alternate;
+  }
+
+  /* Very faint edge light, left high and right low, so the frame isn't symmetric. */
+  .glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(22% 42% at 0% 34%, color-mix(in oklab, var(--color-accent) 5%, transparent), transparent 80%),
+      radial-gradient(20% 38% at 100% 70%, color-mix(in oklab, var(--color-accent) 4%, transparent), transparent 80%);
+  }
+
+  /* Dither layer: kills gradient banding on dark screens. */
+  .grain {
+    position: absolute;
+    inset: 0;
+    background-image: url("/grain.svg");
+    background-size: 180px 180px;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  /* A quieter echo of the hero light, used at the end of the page. */
+  .glow[data-echo] .glow-field {
+    bottom: -55%;
+    height: 160%;
+    opacity: 0.55;
+  }
+
+  @keyframes glow-breathe {
+    from {
+      transform: scale(1);
+      opacity: 0.86;
+    }
+    to {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+  }
+
+  /* Work list: hovering or focusing one row dims the rest. */
+  .work-row {
+    transition: opacity var(--dur-ui) var(--ease-settle);
+  }
+  @media (hover: hover) {
+    .work-list:has(.work-row:hover) .work-row:not(:hover) {
+      opacity: 0.35;
+    }
+  }
+  .work-list:has(.work-row:focus-visible) .work-row:not(:focus-visible) {
+    opacity: 0.35;
+  }
+
+  /* CSS-only reveal for the hero so the headline paints before any JS loads. */
+  .rise {
+    animation: rise var(--dur-reveal) var(--ease-settle) both;
+    animation-delay: calc(var(--d, 0ms) + var(--i, 0) * var(--stagger) + 120ms);
+  }
+  .fade-in {
+    animation: fade-in var(--dur-reveal) var(--ease-settle) both;
+    animation-delay: calc(var(--d, 0ms) + var(--i, 0) * var(--stagger) + 120ms);
+  }
+
+  @keyframes rise {
+    from {
+      transform: translate3d(0, 125%, 0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 0.75rem, 0);
+    }
+  }
+}

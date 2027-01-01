@@ -1,0 +1,66 @@
+/*
+ * Hero portrait: a dark monochrome photo with a soft "light" that drifts across it.
+ * Where the light falls the real colours show through, tinted toward emerald at the edges.
+ * --lx / --ly are registered so they can animate and transition smoothly.
+ */
+@property --lx {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 42%;
+}
+@property --ly {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 34%;
+}
+
+@layer components {
+  .portrait {
+    position: relative;
+    /* Soft rectangle: every edge fades fully into the page, the middle stays solid. */
+    mask-image:
+      linear-gradient(to right, transparent, #000 22%, #000 80%, transparent),
+      linear-gradient(to bottom, transparent, #000 14%, #000 74%, transparent);
+    mask-composite: intersect;
+    animation: portrait-drift 16s var(--ease-glide) infinite alternate;
+    transition: --lx 900ms var(--ease-settle), --ly 900ms var(--ease-settle);
+  }
+  .portrait[data-follow] {
+    animation: none;
+  }
+  .portrait-base {
+    filter: grayscale(1) contrast(1.2) brightness(0.42);
+  }
+  .portrait-color {
+    filter: saturate(1.15) brightness(0.92);
+    mask-image: radial-gradient(circle at var(--lx) var(--ly), #000 0, rgb(0 0 0 / 0.6) 22%, transparent 46%);
+  }
+  .portrait-tint {
+    background:
+      radial-gradient(circle at var(--lx) var(--ly), color-mix(in oklab, var(--color-accent) 38%, transparent), transparent 42%),
+      linear-gradient(to top, color-mix(in oklab, var(--color-accent-deep) 85%, transparent), transparent 55%);
+    mix-blend-mode: soft-light;
+  }
+
+  /* On paper the photo stays light and simply dissolves into the page at the edges. */
+  html[data-theme="light"] .portrait-base {
+    filter: grayscale(1) contrast(1.05) brightness(1);
+  }
+  html[data-theme="light"] .portrait-color {
+    filter: saturate(1.1);
+  }
+
+  @keyframes portrait-drift {
+    0% { --lx: 40%; --ly: 30%; }
+    35% { --lx: 62%; --ly: 42%; }
+    70% { --lx: 46%; --ly: 58%; }
+    100% { --lx: 34%; --ly: 40%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portrait {
+      animation: none;
+      transition: none;
+    }
+  }
+}

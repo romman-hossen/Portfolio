@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/effects.css";
+@import "../styles/portrait.css";
+@import "../styles/hero-text.css";
+@import "../styles/skills.css";

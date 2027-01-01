@@ -1,0 +1,135 @@
+/*
+ * Design tokens. Every color, font, size, radius, shadow and ease used in
+ * components comes from here. Tailwind defaults are cleared on purpose so
+ * nothing off-palette can sneak in (e.g. `bg-blue-500` won't exist).
+ */
+
+@theme {
+  /* ── Color: near-black, off-white, hairlines, one accent ── */
+  --color-*: initial;
+  --color-bg: #050505;
+  --color-surface: #0c0d0c;
+  --color-fg: #ecedea;
+  --color-muted: #9a9b97;
+  --color-quiet: #7c7d79;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.12);
+  --color-thumb: rgb(255 255 255 / 0.16);
+  --color-accent: #10b981;
+  --color-accent-deep: #064e3b;
+  --color-accent-ink: #03140e;
+  --color-scrim: rgb(5 5 5 / 0.72);
+  --color-transparent: transparent;
+
+  /* ── Type families: Latin first, Bangla second so each script picks its own face ── */
+  --font-*: initial;
+  --font-sans: var(--font-schibsted), var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), var(--font-tiro), ui-serif, Georgia, serif;
+  --font-mono: var(--font-plex-mono), var(--font-anek), ui-monospace, monospace;
+
+  /* ── Type scale (fluid). Line-heights point at --lh-* so Bangla can override them ── */
+  --text-*: initial;
+  --text-numeral: clamp(4.5rem, 2rem + 10vw, 11rem);
+  --text-numeral--line-height: var(--lh-numeral);
+  --text-numeral--letter-spacing: var(--track-tight);
+  --text-display: clamp(2.75rem, 1.2rem + 6.6vw, 8.5rem);
+  --text-display--line-height: var(--lh-display);
+  --text-display--letter-spacing: var(--track-tight);
+  --text-statement: clamp(2.25rem, 1.1rem + 4.8vw, 6.5rem);
+  --text-statement--line-height: var(--lh-statement);
+  --text-statement--letter-spacing: var(--track-tight);
+  --text-title: clamp(2.25rem, 1.4rem + 3.8vw, 5rem);
+  --text-title--line-height: var(--lh-title);
+  --text-title--letter-spacing: var(--track-snug);
+  --text-row: clamp(1.75rem, 1.1rem + 2.8vw, 4rem);
+  --text-row--line-height: var(--lh-row);
+  --text-row--letter-spacing: var(--track-snug);
+  --text-lead: clamp(1.1875rem, 1rem + 0.6vw, 1.5rem);
+  --text-lead--line-height: var(--lh-lead);
+  --text-body: 1.0625rem;
+  --text-body--line-height: var(--lh-body);
+  --text-small: 0.9375rem;
+  --text-small--line-height: var(--lh-small);
+  --text-mono: 0.75rem;
+  --text-mono--line-height: 1.4;
+  --text-mono--letter-spacing: 0.08em;
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.3;
+
+  /* ── Spacing: Tailwind's 4px base scale + layout tokens ── */
+  --spacing-gutter: clamp(1rem, 4vw, 3rem);
+  --spacing-section: clamp(6rem, 4rem + 8vw, 12rem);
+  --spacing-nav: 4.5rem;
+  --container-page: 90rem;
+  --container-prose: 38rem;
+
+  /* ── Shape: pills for nav + buttons, square everything else ── */
+  --radius-*: initial;
+  --radius-pill: 999px;
+
+  /* ── Shadow ── */
+  --shadow-*: initial;
+  --shadow-cta: 0 10px 34px -10px color-mix(in oklab, var(--color-accent) 70%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.22);
+  --shadow-float: 0 40px 80px -30px rgb(0 0 0 / 0.9);
+
+  /* ── Motion ── */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-glide: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  --lh-numeral: 0.82;
+  --lh-display: 0.94;
+  --lh-statement: 0.98;
+  --lh-title: 1;
+  --lh-row: 1.05;
+  --lh-lead: 1.45;
+  --lh-body: 1.65;
+  --lh-small: 1.55;
+  --track-tight: -0.035em;
+  --track-snug: -0.02em;
+
+  --dur-hover: 180ms;
+  --dur-ui: 450ms;
+  --dur-reveal: 900ms;
+  --stagger: 70ms;
+}
+
+/*
+ * Light theme: warm paper, ink text, and a deeper emerald so text and buttons
+ * still pass WCAG AA. Switched by data-theme="light" on <html> (theme-toggle.jsx).
+ */
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f2f1ec;
+  --color-surface: #e8e7e1;
+  --color-fg: #141513;
+  --color-muted: #52534f;
+  --color-quiet: #63645f;
+  --color-line: rgb(20 21 19 / 0.1);
+  --color-line-strong: rgb(20 21 19 / 0.17);
+  --color-thumb: rgb(20 21 19 / 0.24);
+  --color-accent: #036b4c;
+  --color-accent-deep: #b9e6d2;
+  --color-accent-ink: #f6f5f0;
+  --color-scrim: rgb(242 241 236 / 0.8);
+  --shadow-float: 0 40px 80px -30px rgb(20 21 19 / 0.3);
+}
+
+/* `light:` variant, e.g. `hidden light:block`. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* Bangla needs room for matras and conjuncts, and no negative tracking. */
+html:lang(bn) {
+  --lh-numeral: 1;
+  --lh-display: 1.22;
+  --lh-statement: 1.25;
+  --lh-title: 1.28;
+  --lh-row: 1.3;
+  --lh-lead: 1.75;
+  --lh-body: 1.9;
+  --lh-small: 1.8;
+  --track-tight: 0;
+  --track-snug: 0;
+}

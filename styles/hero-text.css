@@ -1,0 +1,62 @@
+/* Hero role line: characters (words in Bangla) appear one after another, then a caret blinks. */
+@layer components {
+  .type-char {
+    opacity: 0;
+    animation: type-in 1ms linear forwards;
+    animation-delay: calc(var(--d, 0ms) + var(--c) * 28ms);
+  }
+  .type-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 3px;
+    vertical-align: -0.12em;
+    background: var(--color-accent);
+    opacity: 0;
+    animation: caret-blink 1s steps(1) var(--d, 0ms) 7 both;
+  }
+  @keyframes type-in {
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes caret-blink {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .type-char,
+    .rise,
+    .fade-in {
+      animation-delay: 0s !important;
+    }
+  }
+}
+
+/* Hero name: letters rise one by one, slowly, from a slight tilt and blur. */
+@layer components {
+  .letter-rise {
+    display: inline-block;
+    animation: letter-rise 1.3s var(--ease-settle) both;
+    animation-delay: calc(var(--d, 0ms) + var(--l, 0) * 55ms);
+  }
+  @keyframes letter-rise {
+    from {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translate3d(0, 105%, 0) rotate(7deg);
+    }
+    60% {
+      filter: blur(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .letter-rise {
+      animation-delay: 0s !important;
+    }
+  }
+}
