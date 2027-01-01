@@ -38,6 +38,20 @@ To add another project: copy one entry file to `content/entries/<slug>.js`, rena
 
 The sitemap, case study pages and "Next entry" links update on their own.
 
+## 1b. Motion & animation reel
+
+**Files:** `content/motion.js`, videos in `public/motion/`.
+
+Each film needs three files with the same name (the `slug`):
+
+| File | What | How it was made |
+|---|---|---|
+| `<slug>.mp4` | Full film with sound, played in the popup | `ffmpeg -i in.mp4 -vf scale=540:-2,fps=30 -c:v libx264 -preset slow -crf 30 -maxrate 750k -bufsize 1500k -pix_fmt yuv420p -c:a aac -b:a 64k -movflags +faststart <slug>.mp4` (use `scale=960:-2` for 16:9) |
+| `<slug>-loop.mp4` | 6 s silent loop shown on the reel | `ffmpeg -ss <sec> -i in.mp4 -t 6 -an -vf scale=360:-2,fps=24 -c:v libx264 -crf 32 -pix_fmt yuv420p -movflags +faststart <slug>-loop.mp4` |
+| `<slug>.jpg` | Poster | `ffmpeg -ss <sec> -i in.mp4 -frames:v 1 -vf scale=540:-2 -q:v 5 <slug>.jpg` |
+
+Then add an entry to `motionItems` (`group` is `"motion"` or `"story"`, `format` is `"9:16"` or `"16:9"`, `length` like `"1:39"`). Keep each full film under ~8 MB so the site stays fast.
+
 ## 2. CV
 
 **File:** `public/cv.pdf` is your real CV. It is served publicly and contains your phone number (your choice); replace the file to change that. The path is set in `content/site.js` → `person.cv`.
